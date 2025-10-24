@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Crypto Trade</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .chart-box {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    canvas {
+      width: 100%;
+      height: 300px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1e293b;
+      margin-top: 20px;
+      color: #94a3b8;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 15px auto;
+      padding: 10px 25px;
+      background-color: #38bdf8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0ea5e9;
+    }
+  </style>
+</head>
+<body>
+  <header>Crypto Trading Dashboard</header>
+
+  <div class="container">
+    <div class="chart-box">
+      <h3>Bitcoin (BTC)</h3>
+      <canvas id="btcChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Ethereum (ETH)</h3>
+      <canvas id="ethChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>BNB (BNB)</h3>
+      <canvas id="bnbChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Solana (SOL)</h3>
+      <canvas id="solChart"></canvas>
+    </div>
+  </div>
+
+  <center><button class="btn" onclick="simulateData()">Simulate Live Market</button></center>
+
+  <footer>© 2025 CryptoTrade. All Rights Reserved.</footer>
+
+  <script>
+    const charts = {};
+    const chartData = {};
+
+    function createChart(id, label, color) {
+      const ctx = document.getElementById(id).getContext('2d');
+      const data = Array.from({ length: 20 }, () => Math.random() * 1000);
+      chartData[id] = data;
+
+      charts[id] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: Array.from({ length: 20 }, (_, i) => i + 1),
+          datasets: [{
+            label: label,
+            data: data,
+            borderColor: color,
+            tension: 0.3,
+            fill: true,
+            backgroundColor: color + '33'
+          }]
+        },
+        options: {
+          scales: {
+            y: { beginAtZero: false }
+          }
+        }
+      });
+    }
+
+    createChart('btcChart', 'Bitcoin', '#facc15');
+    createChart('ethChart', 'Ethereum', '#22d3ee');
+    createChart('bnbChart', 'BNB', '#10b981');
+    createChart('solChart', 'Solana', '#a855f7');
+
+    function simulateData() {
+  setInterval(() => {
+    for (let id in charts) {
+      const chart = charts[id];
+      const data = chart.data.datasets[0].data;
+
+      // Add new value and remove oldest one
+      const newValue = data[data.length - 1] + (Math.random() - 0.5) * 50;
+      data.push(newValue);
+      data.shift();
+
+      chart.update('none'); // Smooth update
+    }
+  }, 1000);
+}
+  </script>
+</body>
+</html>
+<!-- PORTFOLIO + LIVE PRICES -->
+<section class="portfolio" style="margin-top: 40px;">
+  <h2 style="text-align:center;">My Portfolio</h2>
+  <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+    <div style="background:#1e293b; padding:20px; border-radius:10px; width:200px; text-align:center;">
+      <h3>Bitcoin (BTC)</h3>
+      <p id="btc-price">Loading...</p>
+      <p>Balance: <strong>0.023 BTC</strong></p>
+    </div>
+
+    <div style="background:#1e293b; padding:20px; border-radius:10px; width:200px; text-align:center;">
+      <h3>Ethereum (ETH)</h3>
+      <p id="eth-price">Loading...</p>
+      <p>Balance: <strong>1.25 ETH</strong></p>
+    </div>
+
+    <div style="background:#1e293b; padding:20px; border-radius:10px; width:200px; text-align:center;">
+      <h3>BNB</h3>
+      <p id="bnb-price">Loading...</p>
+      <p>Balance: <strong>10.5 BNB</strong></p>
+    </div>
+  </div>
+</section>
+
+<script>
+async function loadRealPrices() {
+  try {
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin&vs_currencies=usd");
+    const data = await res.json();
+
+    document.getElementById("btc-price").innerText = "$" + data.bitcoin.usd;
+    document.getElementById("eth-price").innerText = "$" + data.ethereum.usd;
+    document.getElementById("bnb-price").innerText = "$" + data.binancecoin.usd;
+  } catch (err) {
+    console.log("Error loading prices", err);
+  }
+}
+
+// Load prices every 10 seconds
+loadRealPrices();
+setInterval(loadRealPrices, 10000);
+</script>
+<!-- Profile and Wallet Section -->
+<div class="profile-wallet">
+  <h2>User Profile</h2>
+  <img src="https://i.ibb.co/3mrqF6Z/profile.png" alt="User" style="width:80px;height:80px;border-radius:50%;">
+  <p><strong>Name:</strong> Mikahil Trader</p>
+  <p><strong>Email:</strong> mikahiltrader@gmail.com</p>
+  <p><strong>Wallet Balance:</strong> <span id="walletBalance">$10,000.00</span></p>
+  <button id="addFunds">Add Funds</button>
+  <button id="withdrawFunds">Withdraw</button>
+</div>
+
+<script>
+let wallet = 10000;
+document.getElementById("addFunds").onclick = function() {
+  wallet += 500;
+  document.getElementById("walletBalance").innerText = "$" + wallet.toFixed(2);
+  alert("You added $500 to your wallet!");
+};
+document.getElementById("withdrawFunds").onclick = function() {
+  if (wallet >= 500) {
+    wallet -= 500;
+    document.getElementById("walletBalance").innerText = "$" + wallet.toFixed(2);
+    alert("You withdrew $500 from your wallet!");
+  } else {
+    alert("Insufficient funds!");
+  }
+};
+</script>
+
+<style>
+.profile-wallet {
+  background: #f8f9fa;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.profile-wallet h2 {
+  color: #333;
+}
+.profile-wallet button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.profile-wallet button:hover {
+  background: #0056b3;
+}
+</style>
+<!-- Profile Section Fix -->
+<style>
+  body {
+    background-color: #0e0e1a;
+  }
+  .profile-wallet {
+    background: #1e1e2f;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    color: #fff;
+    border: 1px solid #2c2c3a;
+  }
+  .profile-wallet h2 {
+    color: #00bfff;
+  }
+  .profile-wallet button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #00bfff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .profile-wallet button:hover {
+    background: #008ecc;
+  }
+</style>
+
+<div class="profile-wallet">
+  <h2>User Profile</h2>
+  <img src="https://i.ibb.co/3mrqF6Z/profile.png" alt="User" style="width:80px;height:80px;border-radius:50%;border:2px solid #00bfff;">
+  <p><strong>Name:</strong> Mikahil Trader</p>
+  <p><strong>Email:</strong> mikahiltrader@gmail.com</p>
+  <p><strong>Wallet Balance:</strong> <span id="walletBalance">$10,000.00</span></p>
+  <button id="addFunds">Add Funds</button>
+  <button id="withdrawFunds">Withdraw</button>
+</div>
+
+<script>
+let wallet = 10000;
+document.getElementById("addFunds").onclick = function() {
+  wallet += 500;
+  document.getElementById("walletBalance").innerText = "$" + wallet.toFixed(2);
+  alert("You added $500 to your wallet!");
+};
+document.getElementById("withdrawFunds").onclick = function() {
+  if (wallet >= 500) {
+    wallet -= 500;
+    document.getElementById("walletBalance").innerText = "$" + wallet.toFixed(2);
+    alert("You withdrew $500 from your wallet!");
+  } else {
+    alert("Insufficient funds!");
+  }
+};
+</script>
+<!-- Smooth Wallet Animation -->
+<script>
+function animateWalletBalance(from, to, duration) {
+  const element = document.getElementById("walletBalance");
+  const startTime = performance.now();
+  
+  function updateBalance(currentTime) {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    const value = from + (to - from) * progress;
+    element.innerText = "$" + value.toFixed(2);
+    if (progress < 1) {
+      requestAnimationFrame(updateBalance);
+    }
+  }
+  requestAnimationFrame(updateBalance);
+}
+
+let wallet = 10000;
+
+document.getElementById("addFunds").onclick = function() {
+  const oldBalance = wallet;
+  wallet += 500;
+  animateWalletBalance(oldBalance, wallet, 1000);
+  alert("You added $500 to your wallet!");
+};
+
+document.getElementById("withdrawFunds").onclick = function() {
+  if (wallet >= 500) {
+    const oldBalance = wallet;
+    wallet -= 500;
+    animateWalletBalance(oldBalance, wallet, 1000);
+    alert("You withdrew $500 from your wallet!");
+  } else {
+    alert("Insufficient funds!");
+  }
+};
+</script>

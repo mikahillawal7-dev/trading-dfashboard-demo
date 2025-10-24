@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Dashboard Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login">
+    <h1>Welcome to TradeView Demo</h1>
+    <button id="enterBtn">Enter Demo Dashboard</button>
+  </div>
+
+  <div class="dashboard hidden">
+    <h2>Live Market Data (Demo)</h2>
+    <div id="prices"></div>
+    <button id="backBtn">Back to Login</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Trade Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: #161b22;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #58a6ff;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    button {
+      background-color: #238636;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #2ea043;
+    }
+
+    .google-btn {
+      background-color: #4285f4;
+      margin-top: 10px;
+    }
+
+    .google-btn:hover {
+      background-color: #357ae8;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Sign in to CryptoTrade</h2>
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter your password">
+    <button onclick="login()">Sign In</button>
+    <button class="google-btn" onclick="login()">Sign in with Google</button>
+  </div>
+  <div id="dashboard" style="display:none;">
+    <h1 style="text-align:center; color:#58a6ff; margin-bottom:20px;">Crypto Dashboard</h1>
+
+    <div style="display:flex; justify-content:space-around; flex-wrap:wrap;">
+
+      <div class="coin-card" style="background:#161b22; padding:20px; border-radius:10px; width:200px; text-align:center; margin:10px;">
+        <h3>Bitcoin (BTC)</h3>
+        <p id="btcPrice">$0.00</p>
+        <button onclick="trade('BTC','buy')">Buy</button>
+        <button onclick="trade('BTC','sell')">Sell</button>
+      </div>
+
+      <div class="coin-card" style="background:#161b22; padding:20px; border-radius:10px; width:200px; text-align:center; margin:10px;">
+        <h3>Ethereum (ETH)</h3>
+        <p id="ethPrice">$0.00</p>
+        <button onclick="trade('ETH','buy')">Buy</button>
+        <button onclick="trade('ETH','sell')">Sell</button>
+      </div>
+
+      <div class="coin-card" style="background:#161b22; padding:20px; border-radius:10px; width:200px; text-align:center; margin:10px;">
+        <h3>Dogecoin (DOGE)</h3>
+        <p id="dogePrice">$0.00</p>
+        <button onclick="trade('DOGE','buy')">Buy</button>
+        <button onclick="trade('DOGE','sell')">Sell</button>
+      </div>
+
+    </div>
+  </div>
+  <script>
+    function login() {
+      document.querySelector('.login-box').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      startPrices();
+    }
+
+    let btc = 68000;
+    let eth = 2500;
+    let doge = 0.15;
+
+    function startPrices() {
+      updatePrices();
+      setInterval(() => {
+        btc = randomChange(btc);
+        eth = randomChange(eth);
+        doge = randomChange(doge);
+        updatePrices();
+      }, 2000);
+    }
+
+    function randomChange(value) {
+      let change = (Math.random() - 0.5) * 50;
+      return (value + change).toFixed(2);
+    }
+
+    function updatePrices() {
+      document.getElementById('btcPrice').innerText = "$" + btc;
+      document.getElementById('ethPrice').innerText = "$" + eth;
+      document.getElementById('dogePrice').innerText = "$" + doge;
+    }
+
+    function trade(coin, type) {
+      alert(type.toUpperCase() + " " + coin + " successful (demo only)");
+    }
+  </script>
+
+</body>
+</html>
